@@ -1,0 +1,357 @@
+﻿Suite,Section,Title,Description,Preconditions,Steps,Expected Results,Priority,Type,Milestone,Assigned To,Estimated Time,Reference IDs
+User Registration,Account creation,OBS-001 - Accept an eight-character password,"Smoke test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email sara01@example.test | Password Book1234",Signed out. Use a fresh registration form and an unused address where applicable.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Enter sara01@example.test in Email.
+4. Enter Book1234 in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.
+6. Sign out if necessary and sign in with the submitted values.",The store creates one account and displays a success message. The new credentials open the customer home page.,high,functional,,,5m,"OBS-001, FR-01, US-01, AC-01"
+User Registration,Account creation,OBS-002 - Prevent a second account for a registered email,"Negative test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email reader@example.test | Password Book1234",Signed out. A single reader account exists with password Reader73. Read-only access to the QA account list is available.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Enter reader@example.test in Email.
+4. Enter Book1234 in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.
+6. Sign in using the original password and verify the email in the QA account list.",The store rejects the duplicate address. The original password still works and there is only one account for this email.,high,functional,,,5m,"OBS-002, FR-01, US-01"
+User Registration,Password rules,OBS-003 - Reject a seven-character password,"Negative test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email sara03@example.test | Password Book123",Signed out. Use a fresh registration form and an unused address where applicable. Read-only access to the QA account list is available.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Enter sara03@example.test in Email.
+4. Enter Book123 in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.
+6. Check the QA account list for the submitted email.","The store creates no account. The message explains that a password needs at least eight characters, one letter and one digit.",high,functional,,,5m,"OBS-003, FR-01, US-01, AC-02"
+User Registration,Password rules,OBS-004 - Reject eight letters without a digit,"Negative test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email sara04@example.test | Password Bookdesk",Signed out. Use a fresh registration form and an unused address where applicable. Read-only access to the QA account list is available.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Enter sara04@example.test in Email.
+4. Enter Bookdesk in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.
+6. Check the QA account list for the submitted email.","The store creates no account. The message explains that a password needs at least eight characters, one letter and one digit.",high,functional,,,5m,"OBS-004, FR-01, US-01, AC-02"
+User Registration,Password rules,OBS-005 - Reject eight digits without a letter,"Negative test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email sara05@example.test | Password 12345678",Signed out. Use a fresh registration form and an unused address where applicable. Read-only access to the QA account list is available.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Enter sara05@example.test in Email.
+4. Enter 12345678 in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.
+6. Check the QA account list for the submitted email.","The store creates no account. The message explains that a password needs at least eight characters, one letter and one digit.",high,functional,,,5m,"OBS-005, FR-01, US-01, AC-02"
+User Registration,Required fields,OBS-006 - Require a name at registration,"Negative test  |  Automation candidate: Yes
+Test data: Name leave blank | Email sara06@example.test | Password Book1234",Signed out. Use a fresh registration form and an unused address where applicable. Read-only access to the QA account list is available.,"1. Open Register.
+2. Leave Name blank.
+3. Enter sara06@example.test in Email.
+4. Enter Book1234 in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.
+6. Check the QA account list for the submitted email.",The name field is flagged as required and no account is created.,medium,functional,,,5m,"OBS-006, FR-01, US-01"
+User Registration,Email format,OBS-036 - Reject an email without an at sign,"Negative test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email sara.example.test | Password Book1234",Signed out. Use a fresh registration form and an unused address where applicable.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Enter sara.example.test in Email.
+4. Enter Book1234 in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.",The email field is flagged as invalid. Registration cannot complete until the address is corrected.,medium,functional,,,3m,"OBS-036, FR-01, US-01"
+User Registration,Required fields,OBS-037 - Require an email address,"Negative test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email leave blank | Password Book1234",Signed out. Use a fresh registration form and an unused address where applicable.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Leave Email blank.
+4. Enter Book1234 in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.",The email field is identified as required. Registration stops before account creation.,high,functional,,,3m,"OBS-037, FR-01, US-01"
+User Registration,Password rules,OBS-038 - Require a password,"Negative test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email sara38@example.test | Password leave blank",Signed out. Use a fresh registration form and an unused address where applicable. Read-only access to the QA account list is available.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Enter sara38@example.test in Email.
+4. Leave Password and any confirmation field blank.
+5. Submit the form and inspect the message.
+6. Check the QA account list for the submitted email.",The password field is flagged as required. No account is created.,high,functional,,,5m,"OBS-038, FR-01, US-01"
+User Registration,Account creation,OBS-039 - Accept a valid password above the minimum length,"Regression test  |  Automation candidate: Yes
+Test data: Name Sara Ali | Email sara39@example.test | Password Book12345",Signed out. Use a fresh registration form and an unused address where applicable.,"1. Open Register.
+2. Enter Sara Ali in Name.
+3. Enter sara39@example.test in Email.
+4. Enter Book12345 in Password and repeat it if confirmation is shown.
+5. Submit the form and inspect the message.
+6. Sign out if necessary and sign in with the submitted values.",Registration succeeds with nine characters. The customer can sign in using the complete password.,medium,regression,,,5m,"OBS-039, FR-01, US-01, AC-01"
+Login and Authentication,Sign in,OBS-007 - Sign in with valid credentials,"Smoke test  |  Automation candidate: Yes
+Test data: Email reader@example.test | Password Reader73",The reader account exists. Start signed out.,"1. Open Login.
+2. Enter the registered email.
+3. Enter the correct password and submit.
+4. Check the landing page and open the account menu.",The home page opens. The account menu identifies the reader and offers sign-out.,high,functional,,,3m,"OBS-007, FR-02, US-02, AC-03"
+Login and Authentication,Sign in,OBS-008 - Reject an incorrect password,"Negative test  |  Automation candidate: Yes
+Test data: Email reader@example.test | Password Reader74",The reader account exists. Start signed out.,"1. Open Login.
+2. Enter reader@example.test.
+3. Enter password Reader74.
+4. Submit and read the feedback.
+5. Try to open the customer account page.",A credentials error appears. No signed-in session starts. The customer account remains inaccessible.,high,functional,,,3m,"OBS-008, FR-02, US-02"
+Login and Authentication,Session management,OBS-009 - End account access after logout,"Regression test  |  Automation candidate: Yes
+Test data: Email reader@example.test | Password Reader73",The reader is signed in.,"1. Open the account page and copy its address.
+2. Choose Log out.
+3. Paste the saved page address into the same tab.
+4. Refresh and check for customer details.",Login is required again. No private account details appear after the page reloads.,high,regression,,,5m,"OBS-009, FR-02, US-02"
+Login and Authentication,Password recovery,OBS-010 - Replace a forgotten password by email,"Regression test  |  Automation candidate: No
+Test data: reset@example.test | Original Reader73 | New Novel842",Use a disposable reset account and its QA mailbox. Restore the initial password after the test.,"1. Open Forgot Password and submit the reset email.
+2. Open the latest reset message in the QA inbox.
+3. Follow the link and confirm Novel842 as the new password.
+4. In a signed-out session try Reader73.
+5. Try Novel842 with the same email.",The reset link allows a password change. Reader73 is rejected and Novel842 signs in to the original account.,high,regression,,,12m,"OBS-010, FR-02, US-02"
+Login and Authentication,Sign in,OBS-040 - Require an email at login,"Negative test  |  Automation candidate: Yes
+Test data: Email leave blank | Password Reader73",The reader account exists. Start signed out.,"1. Open Login.
+2. Leave Email blank.
+3. Enter password Reader73.
+4. Submit and read the feedback.
+5. Try to open the customer account page.",Email is identified as required. No signed-in session starts. The customer account remains inaccessible.,medium,functional,,,3m,"OBS-040, FR-02, US-02"
+Login and Authentication,Sign in,OBS-041 - Require a password at login,"Negative test  |  Automation candidate: Yes
+Test data: Email reader@example.test | Password leave blank",The reader account exists. Start signed out.,"1. Open Login.
+2. Enter reader@example.test.
+3. Leave Password blank.
+4. Submit and read the feedback.
+5. Try to open the customer account page.",Password is identified as required. No signed-in session starts. The customer account remains inaccessible.,medium,functional,,,3m,"OBS-041, FR-02, US-02"
+Login and Authentication,Password recovery,OBS-042 - Reject a previously used reset link,"Negative test  |  Automation candidate: No
+Test data: reset@example.test | Original Reader73 | First Novel842 | Second Test8821
+Proposed safeguard. Confirm single-use reset links before grading.",Use a disposable reset account and its QA mailbox. Restore the initial password after the test.,"1. Request a new password reset email.
+2. Use its link to change the password to Novel842.
+3. Reopen that exact link in a signed-out browser.
+4. If allowed, try to change the password again to Test8821.
+5. Check login with Novel842.",The consumed link cannot change the password again. Novel842 still works.,high,functional,,,12m,"OBS-042, FR-02, US-02"
+Login and Authentication,Sign in,OBS-043 - Reject an unregistered email,"Negative test  |  Automation candidate: Yes
+Test data: Email absent@example.test | Password Reader73",The reader account exists. Start signed out. Verify that absent@example.test has no account.,"1. Open Login.
+2. Enter absent@example.test.
+3. Enter password Reader73.
+4. Submit and read the feedback.
+5. Try to open the customer account page.",The login attempt is rejected. No signed-in session starts. The customer account remains inaccessible.,high,functional,,,3m,"OBS-043, FR-02, US-02"
+Login and Authentication,Session management,OBS-044 - Expire a session after 30 idle minutes,"Regression test  |  Automation candidate: No
+Test data: Email reader@example.test | Password Reader73 | Idle interval 30 min
+NFR-02 proposed 30-minute limit. Confirm configuration before grading.",Sign in and disable any automatic test refresh. Use a timer. Confirm the idle timeout is configured for 30 minutes.,"1. Open the reader account page.
+2. Note the last completed request time.
+3. Leave the session inactive for 30 minutes without navigation.
+4. Just after the threshold reload the account page.
+5. Try opening the account again.",The expired session requires fresh login and displays no private account details.,high,regression,,,35m,"OBS-044, FR-02, NFR-02, US-02"
+Book Catalog and Search,Category browsing,OBS-011 - Browse Science Fiction without unrelated categories,"Smoke test  |  Automation candidate: Yes
+Test data: Science Fiction | History control Sapiens","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Open Catalog.
+2. Select Science Fiction.
+3. Inspect the titles across the category pages.
+4. Open a matching title and read its category.",Dune and Dune Messiah are listed. Sapiens is absent. The opened match is classified as Science Fiction.,high,functional,,,3m,"OBS-011, FR-03, US-03"
+Book Catalog and Search,Title search,OBS-012 - Search by a complete title,"Smoke test  |  Automation candidate: Yes
+Test data: Query Dune","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Locate the home page search box.
+2. Clear any existing query.
+3. Type Dune exactly as given.
+4. Submit the search.
+5. Compare all returned titles with the fixture list and open a match to verify its metadata.",Dune is present. Dune Messiah is also a valid partial match. Neither Sapiens nor Foundation appears.,high,functional,,,3m,"OBS-012, FR-03, US-03, AC-04"
+Book Catalog and Search,Title search,OBS-013 - Match a partial title regardless of case,"Regression test  |  Automation candidate: Yes
+Test data: Query dUn","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Locate the home page search box.
+2. Clear any existing query.
+3. Type dUn exactly as given.
+4. Submit the search.
+5. Compare all returned titles with the fixture list and open a match to verify its metadata.",Dune and Dune Messiah are both returned. No unrelated title appears.,medium,regression,,,3m,"OBS-013, FR-03, US-03, AC-04"
+Book Catalog and Search,Author search,OBS-014 - Find all titles by partial author name,"Regression test  |  Automation candidate: Yes
+Test data: Query hErBe","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Locate the home page search box.
+2. Clear any existing query.
+3. Type hErBe exactly as given.
+4. Submit the search.
+5. Compare all returned titles with the fixture list and open a match to verify its metadata.",Both Frank Herbert books appear. Sapiens and Foundation are absent.,medium,regression,,,3m,"OBS-014, FR-03, US-03"
+Book Catalog and Search,Category search,OBS-015 - Find books by a mixed-case category fragment,"Regression test  |  Automation candidate: Yes
+Test data: Query sCIenCe fIC","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Locate the home page search box.
+2. Clear any existing query.
+3. Type sCIenCe fIC exactly as given.
+4. Submit the search.
+5. Compare all returned titles with the fixture list and open a match to verify its metadata.",Dune and Dune Messiah appear. Sapiens is excluded. Any other displayed fixture belongs to Science Fiction.,medium,regression,,,3m,"OBS-015, FR-03, US-03"
+Book Catalog and Search,No matching books,OBS-016 - Clear previous results when nothing matches,"Negative test  |  Automation candidate: Yes
+Test data: First Dune | Then ZXQ99871","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Search for Dune and verify its matches.
+2. Clear the search text.
+3. Type ZXQ99871 exactly as given.
+4. Submit the search.
+5. Inspect the message and check for leftover cards.",The page shows “No books found”. No book cards from the preceding search remain.,medium,functional,,,3m,"OBS-016, FR-03, US-03"
+Book Catalog and Search,Author search,OBS-045 - Find an author by full name,"Regression test  |  Automation candidate: Yes
+Test data: Query Yuval Noah Harari","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Locate the home page search box.
+2. Clear any existing query.
+3. Type Yuval Noah Harari exactly as given.
+4. Submit the search.
+5. Compare all returned titles with the fixture list and open a match to verify its metadata.",Only Sapiens is returned and the author is Yuval Noah Harari.,medium,regression,,,3m,"OBS-045, FR-03, US-03"
+Book Catalog and Search,Category search,OBS-046 - Search by the full category in uppercase,"Regression test  |  Automation candidate: Yes
+Test data: Query HISTORY","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Locate the home page search box.
+2. Clear any existing query.
+3. Type HISTORY exactly as given.
+4. Submit the search.
+5. Compare all returned titles with the fixture list and open a match to verify its metadata.",Only Sapiens is returned. Its category is History.,medium,regression,,,3m,"OBS-046, FR-03, US-03"
+Book Catalog and Search,Title search,OBS-047 - Distinguish two titles that share a prefix,"Regression test  |  Automation candidate: Yes
+Test data: Query Dune Messiah","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Locate the home page search box.
+2. Clear any existing query.
+3. Type Dune Messiah exactly as given.
+4. Submit the search.
+5. Compare all returned titles with the fixture list and open a match to verify its metadata.",Only Dune Messiah appears. The shorter title Dune is excluded.,medium,regression,,,3m,"OBS-047, FR-03, US-03, AC-04"
+Book Catalog and Search,Title search,OBS-048 - Replace a search without retaining stale titles,"Regression test  |  Automation candidate: Yes
+Test data: First Dune | Then Sapiens","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Search for Dune and verify its matches.
+2. Clear the search text.
+3. Type Sapiens exactly as given.
+4. Submit the search.
+5. Compare all returned titles with the fixture list and open a match to verify its metadata.",Sapiens replaces the earlier results. No Dune or Dune Messiah card remains.,medium,regression,,,3m,"OBS-048, FR-03, US-03, AC-04"
+Book Details,Book information,OBS-017 - Verify all six book details,"Smoke test  |  Automation candidate: Yes
+Test data: Dune | Frank Herbert | Science Fiction | A struggle for control of Arrakis. | PKR 1,200 | Stock 3","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Search for Dune.
+2. Select the exact title Dune.
+3. Compare the title, author, category and description.
+4. Check the price and stock label.","All six fields match the fixture. The page shows PKR 1,200 and indicates that Dune is in stock.",high,functional,,,3m,"OBS-017, FR-04, US-04, AC-05"
+Book Details,Availability,OBS-018 - Display an unavailable book accurately,"Regression test  |  Automation candidate: Yes
+Test data: Foundation | Isaac Asimov | Science Fiction | A plan to preserve knowledge. | PKR 800 | Stock 0","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters. Obtain the direct product link from the QA catalog.","1. Open the seeded Foundation record using its QA detail link.
+2. Verify title and author.
+3. Read the price and stock label.
+4. Refresh and check availability again.",Foundation by Isaac Asimov displays PKR 800 and remains out of stock.,medium,regression,,,3m,"OBS-018, FR-04, US-04"
+Book Details,Price consistency,OBS-049 - Keep the price consistent from list to detail,"Regression test  |  Automation candidate: Yes
+Test data: Sapiens | Yuval Noah Harari | History | A history of humankind. | PKR 900 | Stock 5","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Browse History.
+2. Record the Sapiens listing price.
+3. Open Sapiens.
+4. Compare its price with the listing and fixture.",Both views show PKR 900 in the same currency for Sapiens.,medium,regression,,,3m,"OBS-049, FR-04, US-04"
+Book Details,Book information,OBS-050 - Open the correct book from similar results,"Regression test  |  Automation candidate: Yes
+Test data: Dune Messiah | Frank Herbert | Science Fiction | The cost of ruling Arrakis. | PKR 1,500 | Stock 1","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Search for Dune.
+2. Locate Dune Messiah among the matches.
+3. Select Dune Messiah.
+4. Compare its title, description, author and price to the fixture.","The page displays Dune Messiah by Frank Herbert, its own description and PKR 1,500. No Dune price or description is substituted.",medium,regression,,,3m,"OBS-050, FR-04, US-04, AC-05"
+Book Details,Book information,OBS-051 - Replace the previous book’s metadata on navigation,"Regression test  |  Automation candidate: Yes
+Test data: Sapiens | Yuval Noah Harari | History | A history of humankind. | PKR 900 | Stock 5","Use a QA catalog with Dune and Dune Messiah by Frank Herbert, Foundation by Isaac Asimov (Science Fiction), and Sapiens by Yuval Noah Harari (History). Start on Home with no filters.","1. Open Dune from search.
+2. Return to search and enter Sapiens.
+3. Select Sapiens.
+4. Inspect the title, author, category, description, price and availability.","All six fields describe Sapiens, including History and PKR 900. No Dune metadata remains.",medium,regression,,,5m,"OBS-051, FR-04, US-04, AC-05"
+Shopping Cart,Adding books,OBS-019 - Add one available book to an empty cart,"Smoke test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3 | Quantity 1",Guest with an empty cart.,"1. Search for Dune.
+2. Open the exact title and check availability.
+3. Set quantity to 1 and select Add to Cart once.
+4. Open the cart and compare the row and subtotal.","Exactly one Dune appears at PKR 1,200. Both the line total and subtotal are PKR 1,200.",high,functional,,,3m,"OBS-019, FR-05, US-05, AC-06"
+Shopping Cart,Stock limits,OBS-020 - Allow the exact available quantity,"Regression test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3 | Change 1 to 3",Cart contains one Dune only.,"1. Open the cart and confirm one copy.
+2. Set the quantity to 3.
+3. Apply the update if required.
+4. Inspect the quantity and totals without reloading.","Three copies are accepted. The line total and subtotal immediately become PKR 3,600.",high,regression,,,3m,"OBS-020, FR-05, US-05"
+Shopping Cart,Stock limits,OBS-021 - Prevent one copy above the stock limit,"Negative test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3 | Request 4",Cart contains one Dune only.,"1. Open the cart.
+2. Try to increase the quantity to 4.
+3. Apply the change if enabled.
+4. Inspect the accepted quantity and subtotal.
+5. Open order review if the cart allows checkout.","The cart prevents or rejects the fourth copy. The accepted quantity is at most 3 and the subtotal equals that quantity times PKR 1,200. No order summary includes four copies.",high,functional,,,5m,"OBS-021, FR-05, US-05"
+Shopping Cart,Adding books,OBS-022 - Prevent adding an out-of-stock title,"Negative test  |  Automation candidate: Yes
+Test data: Foundation | Stock 0 | Requested quantity 1",Empty cart. Obtain the direct QA detail link for Foundation.,"1. Open the Foundation detail page.
+2. Check its stock label.
+3. Try Add to Cart if enabled, otherwise record the disabled control.
+4. Open the cart and check its contents.",The store shows the stock restriction and prevents the addition. The cart remains empty.,high,functional,,,3m,"OBS-022, FR-05, US-05"
+Shopping Cart,Remove items,OBS-023 - Remove one title and retain the other,"Regression test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3 | Sapiens | PKR 900 each | Stock 5 | Initial subtotal PKR 2,100",One Dune and one Sapiens in the cart.,"1. Open the cart and verify both rows.
+2. Choose Remove on Dune only.
+3. Confirm removal if prompted.
+4. Check Sapiens and the subtotal without refreshing.","Only one Sapiens remains. The subtotal immediately drops from PKR 2,100 to PKR 900.",high,regression,,,3m,"OBS-023, FR-05, US-05, AC-07"
+Shopping Cart,Remove items,OBS-024 - Remove the last book,"Regression test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3",Cart contains one Dune only.,"1. Open the cart and verify the subtotal.
+2. Select Remove for Dune.
+3. Confirm if prompted.
+4. Inspect the empty state and refresh.",No book remains after refresh. The empty cart shows zero or omits the subtotal.,medium,regression,,,3m,"OBS-024, FR-05, US-05"
+Shopping Cart,Quantity changes,OBS-052 - Prevent checkout with zero copies,"Negative test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3 | Attempted quantity 0
+Derived from FR-05. Physical books are sold in whole units.",Cart contains one Dune only.,"1. Open the cart.
+2. Try to set the quantity to 0 using the available control.
+3. Apply if possible and record validation or control limits.
+4. Reload the cart and compare quantity with the line amount.","Zero cannot remain as a purchasable quantity. If the row is removed, the cart is empty. If rejected, one copy remains at PKR 1,200.",high,functional,,,3m,"OBS-052, FR-05, US-05"
+Shopping Cart,Quantity changes,OBS-053 - Prevent negative quantities,"Negative test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3 | Attempted quantity -1
+Derived from FR-05. Physical books are sold in whole units.",Cart contains one Dune only.,"1. Open the cart.
+2. Try to set the quantity to -1 using the available control.
+3. Apply if possible and record validation or control limits.
+4. Reload the cart and compare quantity with the line amount.","The control prevents or rejects the negative value. No negative quantity or credit appears and one copy remains at PKR 1,200.",high,functional,,,3m,"OBS-053, FR-05, US-05"
+Shopping Cart,Quantity changes,OBS-054 - Prevent fractional book quantities,"Negative test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3 | Attempted quantity 1.5
+Derived from FR-05. Physical books are sold in whole units.",Cart contains one Dune only.,"1. Open the cart.
+2. Try to set the quantity to 1.5 using the available control.
+3. Apply if possible and record validation or control limits.
+4. Reload the cart and compare quantity with the line amount.","The cart cannot charge for a fraction of a book. Any accepted quantity is a whole number within stock, and its line total equals quantity times PKR 1,200.",high,functional,,,3m,"OBS-054, FR-05, US-05"
+Shopping Cart,Quantity changes,OBS-055 - Decrease quantity without changing another title,"Regression test  |  Automation candidate: Yes
+Test data: Dune | PKR 1,200 each | Stock 3 | Sapiens | PKR 900 each | Stock 5 | Initial PKR 4,500",Cart has 3 Dune and 1 Sapiens.,"1. Verify the original quantities.
+2. Reduce Dune from 3 to 1.
+3. Apply the change.
+4. Compare both line amounts and the subtotal before refreshing.","Dune drops to PKR 1,200. Sapiens stays at PKR 900. The updated subtotal is PKR 2,100.",high,regression,,,5m,"OBS-055, FR-05, US-05"
+Checkout and Payment,Checkout eligibility,OBS-025 - Require authentication before guest checkout,"Regression test  |  Automation candidate: Yes
+Test data: Dune × 1 | PKR 1,200 | Email reader@example.test | Password Reader73",Signed-out guest with one Dune in the cart.,"1. Open the guest cart.
+2. Select Checkout.
+3. Check whether payment can be reached while signed out.
+4. Enter the registered credentials when prompted.
+5. Resume checkout and compare the cart.","Payment is unavailable until login. Once signed in, the customer can continue with one Dune at PKR 1,200.",high,regression,,,7m,"OBS-025, FR-06, US-06"
+Checkout and Payment,Shipping address,OBS-026 - Block checkout without a shipping address,"Negative test  |  Automation candidate: Yes
+Test data: Dune × 1 | PKR 1,200 | Leave every shipping field blank",The reader has no saved shipping address.,"1. Sign in and open the cart.
+2. Choose Checkout.
+3. Leave all shipping fields empty.
+4. Try to continue to review and payment.
+5. Check validation feedback.",The form identifies missing shipping information. Payment cannot start and no order is confirmed.,high,functional,,,3m,"OBS-026, FR-06, US-06"
+Checkout and Payment,Order review,OBS-027 - Reconcile the order summary for two titles,"Smoke test  |  Automation candidate: Yes
+Test data: Dune × 2 + Sapiens × 1 | PKR 3,300 | Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | No discount
+Unit prices: Dune PKR 1,200 and Sapiens PKR 900.",Signed in. Shipping and tax are set to zero for this fixture.,"1. Open the cart and verify both quantities.
+2. Select Checkout and enter the address.
+3. Continue to review.
+4. Compare each unit price, line total and shipping address.
+5. Add the displayed charges and compare the grand total.","Two Dune cost PKR 2,400 and one Sapiens costs PKR 900. The address matches. With zero adjustments the subtotal and grand total are PKR 3,300.",high,functional,,,7m,"OBS-027, FR-06, US-06, AC-08"
+Checkout and Payment,Card authorization,OBS-028 - Authorize the reviewed amount once,"Smoke test  |  Automation candidate: No
+Test data: Dune × 1 | PKR 1,200 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response approved",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records.,"1. Record the final payable amount.
+2. Open the configured test gateway and verify test mode.
+3. Use its documented approval method and submit once.
+4. Compare the gateway receipt to the recorded amount.
+5. Observe the return to the store.",One authorization succeeds for the reviewed amount and the store opens the confirmation page.,high,functional,,,7m,"OBS-028, FR-06, US-06, AC-08"
+Checkout and Payment,Payment recovery,OBS-029 - Preserve items after a card decline,"Negative test  |  Automation candidate: No
+Test data: Dune × 2 + Sapiens × 1 | PKR 3,300 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response declined",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records.,"1. Record the cart and current order count.
+2. Use the sandbox decline method and submit once.
+3. Check the feedback and available retry action.
+4. Reopen the cart and compare both quantities.
+5. Check for a new confirmed order.","A payment error appears and retry is available. No new order is confirmed. Two Dune and one Sapiens remain with a PKR 3,300 subtotal.",high,functional,,,7m,"OBS-029, FR-06, US-06, AC-09"
+Checkout and Payment,Payment recovery,OBS-030 - Preserve items after an unapproved payment timeout,"Negative test  |  Automation candidate: No
+Test data: Dune × 2 + Sapiens × 1 | PKR 3,300 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response timeout without authorization",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records.,"1. Record the cart and current order count.
+2. Submit once in timeout mode and wait for the configured timeout.
+3. Check the feedback and available retry action.
+4. Reopen the cart and compare both quantities.
+5. Check for a new confirmed order.","A payment error appears and retry is available. No new order is confirmed. Two Dune and one Sapiens remain with a PKR 3,300 subtotal.",high,functional,,,12m,"OBS-030, FR-06, US-06, AC-09"
+Checkout and Payment,Payment recovery,OBS-031 - Complete a single successful retry after a decline,"Regression test  |  Automation candidate: No
+Test data: Dune × 1 | PKR 1,200 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response decline then approval",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records.,"1. Record the order count and reviewed amount.
+2. Submit using the decline method.
+3. After the error, confirm that the cart is unchanged.
+4. Retry once using the approval method.
+5. Compare new orders and successful gateway transactions.",The first attempt leaves the cart intact. The retry results in exactly one new confirmed order and one successful payment for the reviewed amount.,high,regression,,,12m,"OBS-031, FR-06, US-06, AC-09"
+Checkout and Payment,Checkout eligibility,OBS-056 - Prevent payment for an empty cart,"Negative test  |  Automation candidate: Yes
+Test data: Cart empty | Subtotal PKR 0
+Derived from FR-06. A book purchase requires at least one item.",The reader is signed in and has removed every item.,"1. Open the cart.
+2. Verify there are no book rows.
+3. Try to use Checkout if available.
+4. Check for a payment page or new order.",Checkout is unavailable or the customer is asked to add items. No payment or order is created.,high,functional,,,3m,"OBS-056, FR-06, US-06"
+Checkout and Payment,Card authorization,OBS-057 - Prevent duplicate payments on a rapid double-click,"Negative test  |  Automation candidate: No
+Test data: Dune × 1 | PKR 1,200 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response delayed approval, one checkout session
+Proposed safeguard. Confirm duplicate-submission handling before grading.",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records.,"1. Record the current order count and amount.
+2. Select the delayed approval option in the sandbox.
+3. Double-click Pay once during the same checkout.
+4. Wait for a final result.
+5. Compare new confirmed orders and successful transactions.","The same purchase produces one confirmed order and one successful charge, even if the button receives a second click.",high,functional,,,12m,"OBS-057, FR-06, FR-07, US-06, US-07, AC-08"
+Checkout and Payment,Shipping address,OBS-058 - Review the corrected shipping address before paying,"Regression test  |  Automation candidate: Yes
+Test data: Dune × 1 | PKR 1,200 | Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Change 12 Test Road to 24 Test Road",Signed in with one Dune. Both test addresses are serviceable.,"1. Proceed to checkout with 12 Test Road.
+2. Open the order summary.
+3. Return to shipping and change the house number to 24.
+4. Continue to review again.
+5. Compare the displayed address, book and quantity.","The summary shows 24 Test Road with the same city and postal code. One Dune remains at PKR 1,200 before shipping and tax.",medium,regression,,,7m,"OBS-058, FR-06, US-06, AC-08"
+Order Confirmation,Order identity,OBS-032 - Match the confirmation ID to a new order,"Smoke test  |  Automation candidate: No
+Test data: Dune × 1 | PKR 1,200 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response approved",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records.,"1. Record the order count and payable total.
+2. Complete one approved payment.
+3. Copy the ID displayed on the confirmation page.
+4. Locate that ID in QA order records and compare customer, amount and items.","One new confirmed order exists with a nonempty ID. The ID, amount and item match the confirmation page and reviewed purchase.",high,functional,,,7m,"OBS-032, FR-07, US-07, AC-08"
+Order Confirmation,Email receipts,OBS-033 - Deliver a receipt for the correct order,"Regression test  |  Automation candidate: No
+Test data: Dune × 1 | PKR 1,200 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response approved | reader@example.test",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records. The reader mailbox is routed to a test inbox. Confirm the QA mail delivery window before starting.,"1. Record the latest inbox message time.
+2. Pay with the approval method.
+3. Record the confirmation ID.
+4. Check the reader inbox within the agreed delivery window.
+5. Compare recipient and order reference.",A new confirmation reaches reader@example.test within the agreed delivery window and identifies the same order as the confirmation page.,high,regression,,,12m,"OBS-033, FR-07, US-07, AC-08"
+Order Confirmation,Cart after payment,OBS-034 - Clear purchased titles after approval,"Regression test  |  Automation candidate: No
+Test data: Dune × 2 + Sapiens × 1 | PKR 3,300 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response approved",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records.,"1. Verify both titles on the review page.
+2. Complete an approved payment.
+3. After confirmation open the shopping cart.
+4. Refresh and inspect all line items and the subtotal.",Both purchased titles are removed. The cart remains empty after refresh with no payable balance.,high,regression,,,7m,"OBS-034, FR-07, US-07, AC-08"
+Order Confirmation,Order identity,OBS-035 - Issue distinct IDs for two separate purchases,"Regression test  |  Automation candidate: No
+Test data: Order A Dune × 1 | Order B Sapiens × 1 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response approved twice",The reader is signed in with one Dune at order review. Sapiens is available for the next order. The sandbox and QA order records are accessible.,"1. Pay for Dune and record ID A.
+2. Start a fresh cart and add one Sapiens.
+3. Check out using the same address and approve the second payment.
+4. Record ID B.
+5. Look up both IDs in the order records.",Both IDs are nonempty and different. A contains only Dune and B contains only Sapiens. Each order has one successful payment.,high,regression,,,12m,"OBS-035, FR-07, US-07, AC-08"
+Order Confirmation,Order identity,OBS-059 - Refresh confirmation without duplicating the order,"Regression test  |  Automation candidate: No
+Test data: Dune × 1 | PKR 1,200 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response approved
+Proposed safeguard. Confirm refresh behavior before grading.",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records.,"1. Complete payment and record the order ID.
+2. Note the confirmed order and successful payment counts.
+3. Refresh the confirmation page once without initiating a new purchase.
+4. Recheck both counts and the original ID.",The original ID still identifies the order. Neither count increases and no second charge is created.,high,regression,,,7m,"OBS-059, FR-07, FR-06, US-06, US-07, AC-08"
+Order Confirmation,Email receipts,OBS-060 - Do not issue a success receipt for a declined purchase,"Negative test  |  Automation candidate: No
+Test data: Dune × 1 | PKR 1,200 | Ship to Sara Ali, 12 Test Road, Multan, Punjab 60000, Pakistan | Sandbox response declined | reader@example.test",The reader is signed in at order review with the stated cart and shipping address. Use a reset sandbox and accessible order records. The reader mailbox and delivery log are accessible. Confirm the QA mail delivery window before starting.,"1. Record the latest mail timestamp and confirmed order count.
+2. Submit using the decline method.
+3. Verify the decline and check the confirmation area.
+4. Review the mailbox and mail log for this attempt during the agreed delivery window.
+5. Compare the order count.","No success page, confirmed order or success email is produced for the declined attempt. A failure notification is acceptable.",high,functional,,,12m,"OBS-060, FR-07, FR-06, US-06, US-07, AC-09"
